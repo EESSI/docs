@@ -31,7 +31,7 @@ json_ld:
       ratingValue: 5
   softwareRequirements: See https://www.eessi.io/docs/ for how to make EESSI available
     on your system
-  softwareVersion: '[''0.9.3'']'
+  softwareVersion: '[''0.9.8'', ''0.9.3'']'
   url: https://matplotlib.org/ipympl
 ---
 # ipympl
@@ -50,6 +50,7 @@ can be positioned in interactive widget layouts.
 
 |ipympl version|Supported CPU targets|Supported GPU targets|EESSI version|Module|
 | --- | --- | --- | --- | --- |
+|0.9.8|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`, `zen5`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`<br/>|*(none)*|<span class="software-eessi-version-202506">2025.06</span>|`ipympl/0.9.8-gfbf-2025b`|
 |0.9.3|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`<br/>|*(none)*|<span class="software-eessi-version-202306">2023.06</span>|`ipympl/0.9.3-gfbf-2023a`|
 
 ## Extensions
@@ -62,4 +63,5 @@ Overview of extensions included in ipympl installations
 
 |`ipympl` version|ipympl modules that include it|
 | --- | --- |
+|0.9.8|`ipympl/0.9.8-gfbf-2025b`|
 |0.9.3|`ipympl/0.9.3-gfbf-2023a`|
