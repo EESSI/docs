@@ -6510,9 +6510,9 @@ These builds require custom easyconfig and easystack files, which should be in s
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">*the <code>X.patch</code> and <code>X.py</code> files are optional</p>
-<p>These files are <a href="https://docs.easybuild.io/patch-files/?h=patch">patch</a> files (ending in <code>.patch</code>) or custom <a href="https://docs.easybuild.io/terminology/#easyblocks">easyblocks</a> (ending in<code>.py</code>).
+<p>These files are <a href="https://docs.easybuild.io/patch-files/?h=patch">patch</a> files (ending in <code>.patch</code>) or custom <a href="https://docs.easybuild.io/terminology/#easyblocks">easyblocks</a> (ending in <code>.py</code>).
 They are not strictly necessary if your development build can use already existing 
-easyblocks available through EasyBuild, and / or if nothing needs to be patched</p>
+easyblocks available through EasyBuild, and / or if nothing needs to be patched.</p>
 </div>
 <h3 id="quick-steps-to-build-for-deveessiio">Quick steps to build for <code>dev.eessi.io</code><a class="headerlink" href="#quick-steps-to-build-for-deveessiio" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6538,9 +6538,9 @@ do not need to be a part of an <a href="https://github.com/easybuilders/easybuil
 unlike builds for <code>software.eessi.io</code>. In this case, the development easyconfigs can be located under 
 <code>easyconfigs/</code> in the <code>dev.eessi.io</code> repository being used.</p>
 <p>To allow for development builds, we leverage the <code>--software-commit</code> functionality (requires <a href="https://easybuild.io/">EasyBuild</a> 
-v4.9.3 or higher). This lets us build a given application from a specific commit in repository. This can also be done from a 
+v4.9.3 or higher). This lets us build a given application from a specific commit in a repository. This can also be done from a 
 fork, by changing the <code>github_account</code> field in the easyconfig file. We've created a template for <code>ESPResSo</code> based on the 
-standard eaasyconfig of the most recent version. The relevant fields are:</p>
+standard easyconfig of the most recent version. The relevant fields are:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">easyblock</span> <span class="o">=</span> <span class="s1">'CMakeMake'</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">name</span> <span class="o">=</span> <span class="s1">'ESPResSo'</span>
@@ -6569,15 +6569,15 @@ to at least see if everything is parsed correctly and confirm that the right sou
 are a few additional details to keep in mind.</p>
 <h4 id="software-version">Software version<a class="headerlink" href="#software-version" title="Permanent link">&para;</a></h4>
 <p>Installations to the EESSI production repository refer to specific versions of applications. However, development builds can't follow the same 
-approach as they are most often not pegged to a release. Because of this, it is possible to include a descriptive "version" label to the <code>version</code> parameter
+approach as they are most often not pegged to a release. Because of this, it is possible to include a descriptive "version" label in the <code>version</code> parameter
 in the easyconfig file for a given (set of) installations. </p>
 <p>Note that some applications are built with custom easyblocks, which may
-use the <code>version</code> parameter to determine how the installation is meant to work (for example, recent versions need to copy files from to a new directory). Make sure
+use the <code>version</code> parameter to determine how the installation is meant to work (for example, recent versions need to copy files to a new directory). Make sure
 that you account for this, otherwise you may install software differently than intended. If you encounter issues, you can open an issue in our
 <a href="https://gitlab.com/eessi/support#eessi-support-portal">support portal</a>.</p>
 <h4 id="installing-dependencies">Installing dependencies<a class="headerlink" href="#installing-dependencies" title="Permanent link">&para;</a></h4>
 <p>Installations in <code>dev.eessi.io</code> are done <em>on top</em> of <code>software.eessi.io</code>. That means if your development build depends on some application that is
-already installed in <code>software.eessi.io</code>, then that will simply be used. However, if you need to add a new dependency, then this must included as 
+already installed in <code>software.eessi.io</code>, then that will simply be used. However, if you need to add a new dependency, then this must be included as 
 part of the build. That means including an easyconfig file for it, and adding it to the right easystack file.</p>
 <h4 id="using-commit-ids-or-tags-for-software-commit">Using commit IDs or tags for <code>--software-commit</code><a class="headerlink" href="#using-commit-ids-or-tags-for-software-commit" title="Permanent link">&para;</a></h4>
 <p>Installing with <code>--software-commit</code> requires that you include either a commit ID or a tag. The installation procedure will use this to
@@ -6585,13 +6585,13 @@ obtain the sources for the build. Because tags can be changed to point to a diff
 the commit ID itself. You can then include this in the <code>versionsuffix</code> on your easyconfig file, to generate a unique (though "ugly") module name.</p>
 <h4 id="patch-files">Patch files<a class="headerlink" href="#patch-files" title="Permanent link">&para;</a></h4>
 <p>If your specific development build requires patch files, you should add these to the <code>easyconfigs/</code> directory. If the necessary patch is part of an
-EasyBuild release, then this may not be necessary, as these will be directly taken from EasyBuild. If it is a new patch that is not on an EasyBuild
+EasyBuild release, then this may not be necessary, as these will be directly taken from EasyBuild. If it is a new patch that is not in an EasyBuild
 release, then include it in the <code>easyconfigs/</code> directory.</p>
 <h4 id="checksums">Checksums<a class="headerlink" href="#checksums" title="Permanent link">&para;</a></h4>
 <p>EasyBuild's easyconfig files typically contain <a href="https://docs.easybuild.io/writing-easyconfig-files/?h=checksums#common_easyconfig_param_sources_checksums">checksums</a> 
 as their use is highly recommended. By default, EasyBuild will compute the checksums of sources and patch files it needs for 
 a given installation, and compare them with the values in the easyconfig file. Because builds for <code>dev.eessi.io</code> change much 
-more often, hard coded checksums become a problem, as they'd need to be updated with every new build. For this reason, we 
+more often, hardcoded checksums become a problem, as they'd need to be updated with every new build. For this reason, we 
 recommend not including checksums in your development easyconfig files (unless you need to, for a specific reason).</p>
 <h4 id="easystack-files">Easystack files<a class="headerlink" href="#easystack-files" title="Permanent link">&para;</a></h4>
 <p>After an easyconfig file has been created and added to the <code>easyconfigs</code> subdirectory, an <a href="https://docs.easybuild.io/easystack-files">easystack file</a> that picks it up
@@ -6616,12 +6616,12 @@ For the sake of this example, the chosen commit actually corresponds to the
 <p>Because building with <code>software-commit</code> disables <a href="https://docs.easybuild.io/api/easybuild/tools/robot/?h=robot"><code>robot</code></a> 
 (automatic dependency resolution) as we note above, we need to explicitly include easyconfig files of direct dependencies
 that are not yet available in <code>software.eessi.io</code> or in our development stack. Since these dependencies are required for
-installing our target application (i.e., they listed as the <code>builddependencies</code> or <code>dependencies</code> in the easyconfig file), 
+installing our target application (i.e., they are listed as the <code>builddependencies</code> or <code>dependencies</code> in the easyconfig file), 
 we must include them <em>above</em> the software we mean to install. </p>
-<p>As an example, let's take a hypothetical easystack file that installs a untagged version of the GitHub command 
+<p>As an example, let's take a hypothetical easystack file that installs an untagged version of the GitHub command 
 line application <code>gh</code> from a particular commit in its history. Because <code>gh</code> requires a version of <code>Go</code> that 
 is not yet (or will never be) available in <code>software.eessi.io</code>, we include the easyconfig needed to 
-install it on the easystack file:</p>
+install it in the easystack file:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">easyconfigs</span><span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Go-1.23.6.eb</span><span class="w"> </span><span class="c1"># Necessary dependency not yet available anywhere in EESSI</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">gh-devel-software-commit.eb</span><span class="p">:</span>
@@ -6662,7 +6662,7 @@ that is left is to run:</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 31, 2026 09:12:26 UTC">August 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 27, 2026 23:10:01 UTC">November 27, 2026</span>
   </span>
 
     
