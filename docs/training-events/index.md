@@ -4,6 +4,9 @@
 
 ## 2027
 
+* <a href="https://easybuild.io/eum27" target="_blank">12 EasyBuild User Meeting (Mon-Wed 19-21 April 2027, Montreal)</a>
+* <a href="https://events.linuxfoundation.org/hpsf-conference/" target="_blank">HPSF conference 2027 (12-16 April 2027, Montreal)</a>
+  * *still being confirmed: full day EasyBuild/EESSI tutorial + hackathon on Thu-Fri 15-16 April*
 * [Pre-FOSDEM EESSI hackathon](2027/pre-fosdem-hackathon.md) (Thu+Fri 27-28 Jan 2027, Brussels)
 
 ## 2026
