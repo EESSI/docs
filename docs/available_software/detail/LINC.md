@@ -29,7 +29,7 @@ json_ld:
       ratingValue: 5
   softwareRequirements: See https://www.eessi.io/docs/ for how to make EESSI available
     on your system
-  softwareVersion: '[''5.0'']'
+  softwareVersion: '[''5.2.1'', ''5.0'']'
   url: https://linc.readthedocs.io/en/latest/
 ---
 # LINC
@@ -47,6 +47,7 @@ observations.
 
 |LINC version|Supported CPU targets|Supported GPU targets|EESSI version|Module|
 | --- | --- | --- | --- | --- |
+|5.2.1|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`, `aws/graviton4`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`, `zen5`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`, `graniterapids`<br/>|*(none)*|<span class="software-eessi-version-202606">2026.06</span>|`LINC/5.2.1-foss-2026.1`|
 |5.0|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`<br/>|*(none)*|<span class="software-eessi-version-202306">2023.06</span>|`LINC/5.0-foss-2023b`|
 
 ## Extensions
@@ -73,6 +74,7 @@ Overview of extensions included in LINC installations
 
 |`LINC` version|LINC modules that include it|
 | --- | --- |
+|5.2.1|`LINC/5.2.1-foss-2026.1`|
 |5.0|`LINC/5.0-foss-2023b`|
 
 ### pyregion
@@ -80,4 +82,11 @@ Overview of extensions included in LINC installations
 
 |`pyregion` version|LINC modules that include it|
 | --- | --- |
-|2.3.0|`LINC/5.0-foss-2023b`|
+|2.3.0|`LINC/5.2.1-foss-2026.1`<br/>`LINC/5.0-foss-2023b`|
+
+### scikit-fuzzy
+
+
+|`scikit-fuzzy` version|LINC modules that include it|
+| --- | --- |
+|0.5.0|`LINC/5.2.1-foss-2026.1`|
