@@ -52,6 +52,7 @@ CWL.
 
 |cwltool version|Supported CPU targets|Supported GPU targets|EESSI version|Module|
 | --- | --- | --- | --- | --- |
+|3.3.20261106131234|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`, `aws/graviton4`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`, `zen5`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`, `graniterapids`<br/>|*(none)*|<span class="software-eessi-version-202606">2026.06</span>|`cwltool/3.3.20261106131234-foss-2026.1`|
 |3.3.20261106131234|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`, `zen5`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`<br/>|*(none)*|<span class="software-eessi-version-202506">2025.06</span>|`cwltool/3.3.20261106131234-foss-2025b`|
 |3.1.20250110105449|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`<br/>|*(none)*|<span class="software-eessi-version-202306">2023.06</span>|`cwltool/3.1.20250110105449-foss-2023b`|
 
@@ -65,14 +66,14 @@ Overview of extensions included in cwltool installations
 
 |`arcp` version|cwltool modules that include it|
 | --- | --- |
-|0.2.1|`cwltool/3.3.20261106131234-foss-2025b`|
+|0.2.1|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### argcomplete
 
 
 |`argcomplete` version|cwltool modules that include it|
 | --- | --- |
-|3.7.2|`cwltool/3.3.20261106131234-foss-2025b`|
+|3.7.2|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 |3.6.2|`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### backports-zstd
@@ -87,42 +88,42 @@ Overview of extensions included in cwltool installations
 
 |`bagit` version|cwltool modules that include it|
 | --- | --- |
-|1.9.0|`cwltool/3.3.20261106131234-foss-2025b`|
+|1.9.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### bleach
 
 
 |`bleach` version|cwltool modules that include it|
 | --- | --- |
-|6.4.0|`cwltool/3.3.20261106131234-foss-2025b`|
+|6.4.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### boltons
 
 
 |`boltons` version|cwltool modules that include it|
 | --- | --- |
-|26.2.0|`cwltool/3.3.20261106131234-foss-2025b`|
+|26.2.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### coloredlogs
 
 
 |`coloredlogs` version|cwltool modules that include it|
 | --- | --- |
-|15.0.1|`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
+|15.0.1|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### conda-package-streaming
 
 
 |`conda-package-streaming` version|cwltool modules that include it|
 | --- | --- |
-|0.13.0|`cwltool/3.3.20261106131234-foss-2025b`|
+|0.13.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### cwl-upgrader
 
 
 |`cwl-upgrader` version|cwltool modules that include it|
 | --- | --- |
-|1.2.15|`cwltool/3.3.20261106131234-foss-2025b`|
+|1.2.15|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 |1.2.12|`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### cwl-utils
@@ -130,7 +131,7 @@ Overview of extensions included in cwltool installations
 
 |`cwl-utils` version|cwltool modules that include it|
 | --- | --- |
-|0.47|`cwltool/3.3.20261106131234-foss-2025b`|
+|0.47|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 |0.38|`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### cwltool
@@ -138,7 +139,7 @@ Overview of extensions included in cwltool installations
 
 |`cwltool` version|cwltool modules that include it|
 | --- | --- |
-|3.3.20261106131234|`cwltool/3.3.20261106131234-foss-2025b`|
+|3.3.20261106131234|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 |3.1.20250110105449|`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### galaxy-tool-util
@@ -146,28 +147,28 @@ Overview of extensions included in cwltool installations
 
 |`galaxy-tool-util` version|cwltool modules that include it|
 | --- | --- |
-|26.1.2|`cwltool/3.3.20261106131234-foss-2025b`|
+|26.1.2|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### galaxy-tool-util-models
 
 
 |`galaxy-tool-util-models` version|cwltool modules that include it|
 | --- | --- |
-|26.1.2|`cwltool/3.3.20261106131234-foss-2025b`|
+|26.1.2|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### galaxy-util
 
 
 |`galaxy-util` version|cwltool modules that include it|
 | --- | --- |
-|26.1.2|`cwltool/3.3.20261106131234-foss-2025b`|
+|26.1.2|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### humanfriendly
 
 
 |`humanfriendly` version|cwltool modules that include it|
 | --- | --- |
-|10.0|`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
+|10.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### mistune
 
@@ -196,14 +197,14 @@ Overview of extensions included in cwltool installations
 
 |`prov` version|cwltool modules that include it|
 | --- | --- |
-|1.5.1|`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
+|1.5.1|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
 
 ### pydantic-extra-types
 
 
 |`pydantic-extra-types` version|cwltool modules that include it|
 | --- | --- |
-|2.11.1|`cwltool/3.3.20261106131234-foss-2025b`|
+|2.11.1|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### pygments
 
@@ -217,7 +218,7 @@ Overview of extensions included in cwltool installations
 
 |`pytest-httpserver` version|cwltool modules that include it|
 | --- | --- |
-|1.2.0|`cwltool/3.3.20261106131234-foss-2025b`|
+|1.2.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### pytest-mock
 
@@ -231,7 +232,7 @@ Overview of extensions included in cwltool installations
 
 |`pytest-retry` version|cwltool modules that include it|
 | --- | --- |
-|1.7.0|`cwltool/3.3.20261106131234-foss-2025b`|
+|1.7.0|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### rich-argparse
 
@@ -261,18 +262,25 @@ Overview of extensions included in cwltool installations
 
 |`spython` version|cwltool modules that include it|
 | --- | --- |
-|0.3.14|`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
+|0.3.14|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`<br/>`cwltool/3.1.20250110105449-foss-2023b`|
+
+### webencodings
+
+
+|`webencodings` version|cwltool modules that include it|
+| --- | --- |
+|0.6.1|`cwltool/3.3.20261106131234-foss-2026.1`|
 
 ### werkzeug
 
 
 |`werkzeug` version|cwltool modules that include it|
 | --- | --- |
-|3.1.9|`cwltool/3.3.20261106131234-foss-2025b`|
+|3.1.9|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
 
 ### zipstream-new
 
 
 |`zipstream-new` version|cwltool modules that include it|
 | --- | --- |
-|1.1.8|`cwltool/3.3.20261106131234-foss-2025b`|
+|1.1.8|`cwltool/3.3.20261106131234-foss-2026.1`<br/>`cwltool/3.3.20261106131234-foss-2025b`|
