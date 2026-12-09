@@ -1752,7 +1752,7 @@ bot:build repo:SITE_REPO instance:<bot_instance_name> for:arch=x86_64/amd/zen5
 If all goes well, the bot will report back that it started a build job, and keeps updating that comment as it progresses. Once it reports `finished` in the `job status` column, the build is done (and was hopefully successful).
 
 !!! note
-    The EESSI reframe test suite is currently not functional for site builds, and will fail. This failure will show up in the comment to the row with job status "Test result" in the bot comment on your pull request. This can be safely ignored, as the test steps defined in the EasyConfig files of the softwares being built will still run.
+    The EESSI reframe test suite is currently not functional for site builds, and will fail. This failure will show up in the comment to the row with job status "Test result" in the bot comment on your pull request. This can be safely ignored, as the test steps defined in the EasyConfig files of each software being built will still run.
 
 For the full syntax supported by the bot, including how to build for accelerators, see [this documentation](../bot.md).
 
