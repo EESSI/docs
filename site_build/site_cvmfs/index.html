@@ -8098,6 +8098,10 @@ Note that you would have to suffix the repo names in you <code>app.cfg</code> in
 <div class="highlight"><pre><span></span><code><a id="__codelineno-93-1" name="__codelineno-93-1" href="#__codelineno-93-1"></a>bot:build repo:SITE_REPO instance:&lt;bot_instance_name&gt; for:arch=x86_64/amd/zen5
 </code></pre></div>
 <p>If all goes well, the bot will report back that it started a build job, and keeps updating that comment as it progresses. Once it reports <code>finished</code> in the <code>job status</code> column, the build is done (and was hopefully successful).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The EESSI reframe test suite is currently not functional for site builds, and will fail. This failure will show up in the comment to the row with job status "Test result" in the bot comment on your pull request. This can be safely ignored, as the test steps defined in the EasyConfig files of each software being built will still run.</p>
+</div>
 <p>For the full syntax supported by the bot, including how to build for accelerators, see <a href="../../bot/">this documentation</a>.</p>
 <p><strong>5. Deploying the build</strong></p>
 <p>First, go to the gear icon next to "Labels" in the PR. Type <code>bot:deploy</code>. If this is the first time you deploy something from this repository, click 'Create new label "bot:deploy"'. Otherwise, just click on the existing label to set the label on this PR.</p>
@@ -8154,7 +8158,7 @@ The 'filter' is essentially the arguments to the build command the bot received.
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 25, 2026 15:57:37 UTC">September 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:10 UTC">December 9, 2026</span>
   </span>
 
     
