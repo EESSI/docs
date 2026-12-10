@@ -40,7 +40,7 @@ json_ld:
       ratingValue: 5
   softwareRequirements: See https://www.eessi.io/docs/ for how to make EESSI available
     on your system
-  softwareVersion: '[''26.10.1'']'
+  softwareVersion: '[''26.10.1'', ''26.1.0'']'
   url: https://black.readthedocs.io
 ---
 # black
@@ -65,6 +65,7 @@ Black makes code review faster by producing the smallest diffs possible.
 |black version|Supported CPU targets|Supported GPU targets|EESSI version|Module|
 | --- | --- | --- | --- | --- |
 |26.10.1|`generic`: `aarch64`, `x86_64`, `riscv64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`, `aws/graviton4`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`, `zen5`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`, `graniterapids`<br/>|*(none)*|<span class="software-eessi-version-202606">2026.06</span>|`black/26.10.1-GCCcore-15.2.0`|
+|26.1.0|`generic`: `aarch64`, `x86_64`<br/><span class="software-cpu-arm">Arm</span>: `a64fx`, `neoverse_n1`, `neoverse_v1`, `nvidia/grace`<br/><span class="software-cpu-amd">AMD</span>: `zen2`, `zen3`, `zen4`, `zen5`<br/><span class="software-cpu-intel">Intel</span>: `haswell`, `skylake_avx512`, `sapphirerapids`, `icelake`, `cascadelake`<br/>|*(none)*|<span class="software-eessi-version-202506">2025.06</span>|`black/26.1.0-GCCcore-14.3.0`|
 
 ## Extensions
 
@@ -77,10 +78,11 @@ Overview of extensions included in black installations
 |`black` version|black modules that include it|
 | --- | --- |
 |26.10.1|`black/26.10.1-GCCcore-15.2.0`|
+|26.1.0|`black/26.1.0-GCCcore-14.3.0`|
 
 ### pytokens
 
 
 |`pytokens` version|black modules that include it|
 | --- | --- |
-|0.4.1|`black/26.10.1-GCCcore-15.2.0`|
+|0.4.1|`black/26.10.1-GCCcore-15.2.0`<br/>`black/26.1.0-GCCcore-14.3.0`|
