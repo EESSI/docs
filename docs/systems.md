@@ -122,11 +122,12 @@ Vega is the EuroHPC JU supercomputer hosted by the [Institute for Information Sc
 
 #### Vrije Universiteit Brussel
 
-* Hydra: [General documentation](https://hpc.vub.be/docs/) | [EESSI @ Hydra](https://hpc.vub.be/docs/software/modules/#european-environment-for-scientific-software-installations)
+* VSC Tier-2 clusters: [General documentation](https://hpc.vub.be/docs/) | [EESSI @ VUB-HPC](https://docs.vscentrum.be/compute/software/using_software/using_eessi.html)
+* VSC Tier-1 **sofia**: [General documentation](https://docs.vscentrum.be/brussel/tier1_sofia.html) | [EESSI @ sofia](https://docs.vscentrum.be/compute/software/using_software/using_eessi.html)
 
 #### KU Leuven/UHasselt
 
-* VSC Tier-2 clusters: [General documentation](https://docs.vscentrum.be//) | [EESSI @ KU Leuven/UHasselt](https://docs.vscentrum.be/leuven/leuven_module_system.html#using-modules-from-eessi)
+* VSC Tier-2 clusters: [General documentation](https://docs.vscentrum.be//) | [EESSI @ KU Leuven/UHasselt](https://docs.vscentrum.be/compute/software/using_software/using_eessi.html)
 
 #### Universiteit Antwerpen
 
