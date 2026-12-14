@@ -34,6 +34,7 @@ The good news is that all of this only requires a handful commands :astonished: 
     # create client configuration file for CernVM-FS (no squid proxy, 10GB local CernVM-FS client cache)
     sudo bash -c "echo 'CVMFS_CLIENT_PROFILE="single"' > /etc/cvmfs/default.local"
     sudo bash -c "echo 'CVMFS_QUOTA_LIMIT=10000' >> /etc/cvmfs/default.local"
+    sudo chmod a+r /etc/cvmfs/default.local"  # Needs to be readable by the cvmfs user
 
     # make sure that EESSI CernVM-FS repository is accessible
     sudo cvmfs_config setup
@@ -59,6 +60,7 @@ The good news is that all of this only requires a handful commands :astonished: 
     # create client configuration file for CernVM-FS (no squid proxy, 10GB local CernVM-FS client cache)
     sudo bash -c "echo 'CVMFS_CLIENT_PROFILE="single"' > /etc/cvmfs/default.local"
     sudo bash -c "echo 'CVMFS_QUOTA_LIMIT=10000' >> /etc/cvmfs/default.local"
+    sudo chmod a+r /etc/cvmfs/default.local"  # Needs to be readable by the cvmfs user
 
     # make sure that EESSI CernVM-FS repository is accessible
     sudo cvmfs_config setup
