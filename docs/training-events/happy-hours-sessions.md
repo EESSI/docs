@@ -35,7 +35,10 @@ If you haven't joined the EESSI Slack yet, [click here to join]({{ config.extra.
     We are trying out a new **monthly** schedule! Going forward, we aim to host EESSI Happy Hours on weeks when 
     other community meetings take place. Come try out our new sessions!
 
-### 💡 **Next session**: TBD!
+### 💡 **Next session**: EESSIER
+### Topic Series: Happy Hour Restart!
+🗓️ Schedule
+#### Friday 22 January 2027, 13:00-14:00 CET
 
 ---
 ### Upcoming sessions:
