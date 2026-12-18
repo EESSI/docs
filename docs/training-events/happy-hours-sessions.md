@@ -35,10 +35,7 @@ If you haven't joined the EESSI Slack yet, [click here to join]({{ config.extra.
     We are trying out a new **monthly** schedule! Going forward, we aim to host EESSI Happy Hours on weeks when 
     other community meetings take place. Come try out our new sessions!
 
-### 💡 **Next session**: EESSI version 2026.06
-### Topic Series: Happy Hour Restart!
-🗓️ Schedule
-#### Friday 18 December 2026, 13:00-14:00 CET
+### 💡 **Next session**: TBD!
 
 ---
 ### Upcoming sessions:
@@ -54,6 +51,8 @@ If you haven't joined the EESSI Slack yet, [click here to join]({{ config.extra.
 See the full Recordings, slides, and materials here: [Previous Sessions & Videos](2026/happy-hours-previous-sessions.md)
 
 *Topic series: Happy Hour Restart!*
+
+- 18 Dec 2026 [EESSI version 2026.06](LINK)
 
 - 20 Nov 2026 [EESSI releases and DOIs](https://www.youtube.com/watch?v=0VOAnuULzBk)
 
