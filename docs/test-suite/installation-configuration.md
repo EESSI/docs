@@ -89,7 +89,7 @@ python3 -c 'import eessi.testsuite'
 
 Before you can run the EESSI test suite, you need to create a configuration file for ReFrame that is specific to the system on which the tests will be run.
 
-Example configuration files are available in the `config` subdirectory of the `EESSI/test-suite` GitHub repository](https://github.com/EESSI/test-suite/tree/main/config),
+Example configuration files are available in the [`config` subdirectory of the `EESSI/test-suite` GitHub repository](https://github.com/EESSI/test-suite/tree/main/config),
 which you can use as a template to create your own.
 
 ### Configuring ReFrame environment variables
@@ -158,30 +158,35 @@ also end up in the location specified by `$RFM_PREFIX`.
 
 #### Enabling GPU tests when submitting from a CPU-only node
 
-By default, the test suite checks the currently available modules to determine which tests to run. This means that if you run the `reframe` command on a CPU node, but want it to submit GPU tests since you have GPU batch nodes, you'll need to make sure the test suite can 'see' (and load) those modules.
+By default, the test suite checks the currently available modules to determine which tests to run, and EESSI makes modules available based on the architecture of the host. So, if you run the `reframe` command on a host without a GPU, the GPU modules will not be available, and no tests will be generated for them, even if your ReFrame configuration file contains a GPU partition.
 
-By default, EESSI makes modules available based on the host architecture. So, if the host on which the ReFrame command runs does not have NVIDIA GPUs, the CUDA-based modules will not be available, and the test suite will not run tests for them:
+To make sure the test suite can 'see' the GPU modules, set `EESSI_ACCELERATOR_TARGET_OVERRIDE` in the [`env_vars`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.env_vars) of the GPU partition in your [ReFrame configuration file](ReFrame-configuration-file.md#partitions). For example, for a partition with NVIDIA H100 GPUs (compute capability 9.0):
 
-```bash
-module load EESSI/2023.06
-reframe -n LAMMPS_lj.*gpu -t 1_node --list
-...
-[List of matched checks]
-Found 0 check(s)
+```python
+'partitions': [
+    {
+        'name': 'gpu_partition',
+        'env_vars': [
+            ['EESSI_ACCELERATOR_TARGET_OVERRIDE', 'accel/nvidia/cc90'],
+        ],
+        ...
+    },
+]
 ```
 
-To make sure the EESSI test suite can see (and load) the GPU modules on the CPU host, we have to set two additional variables before loading the EESSI module: `EESSI_ACCELERATOR_TARGET_OVERRIDE` and `EESSI_OVERRIDE_GPU_CHECK`. For example, if you want to run tests on a node with a `zen4` CPU and `H100` GPU
+We recommend against setting this variable in your shell before running `reframe`, as it would then apply to all partitions. ReFrame sets the `env_vars` of a partition before loading the EESSI module, both when checking which modules are available and in the job script.
+
+To check that the GPU tests are found, list them with for example:
 
 ```bash
-export EESSI_OVERRIDE_GPU_CHECK=True
-export EESSI_ACCELERATOR_TARGET_OVERRIDE=accel/nvidia/cc90
-module load EESSI/2023.06
-reframe -n LAMMPS_lj.*gpu -t 1_node --list
-...
-[List of matched checks]
-- EESSI_LAMMPS_lj %device_type=gpu %module_name=LAMMPS/2Aug2023_update2-foss-2023a-kokkos-CUDA-12.1.1 %scale=1_node /1f2ca7c1
-Found 1 check(s)
+reframe --system=example:gpu_partition -n 'LAMMPS_lj.*gpu' -t 1_node --list
 ```
 
-!!! note
-    Since EESSI in principle exposes exactly the same modules for all supported Nvidia compute capabilities, it should not typically matter which _exact_ compute capability you provide here.
+Listing the tests only requires that the GPU modules are available, but ReFrame also loads them on the submit host when it generates the job scripts. EESSI refuses to load GPU modules if it cannot find the GPU driver library (`libcuda.so`) on the host. If that is the case on your submit host, set `EESSI_OVERRIDE_GPU_CHECK` in your shell to skip this check when running the tests:
+
+```bash
+export EESSI_OVERRIDE_GPU_CHECK=1
+reframe --system=example:gpu_partition -n 'LAMMPS_lj.*gpu' -t 1_node --run
+```
+
+We recommend to _not_ set `EESSI_OVERRIDE_GPU_CHECK` in the `env_vars` of the partition, since that would also disable the check inside the jobs. If your jobs inherit the submission environment, add `'unset EESSI_OVERRIDE_GPU_CHECK'` to the `prepare_cmds` of the partition to keep the check active there.
