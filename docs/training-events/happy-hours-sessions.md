@@ -55,7 +55,7 @@ See the full Recordings, slides, and materials here: [Previous Sessions & Videos
 
 *Topic series: Happy Hour Restart!*
 
-- 18 Dec 2026 [EESSI version 2026.06](LINK)
+- 18 Dec 2026 [EESSI version 2026.06](https://www.youtube.com/watch?v=hOMIcLYOvmE)
 
 - 20 Nov 2026 [EESSI releases and DOIs](https://www.youtube.com/watch?v=0VOAnuULzBk)
 
