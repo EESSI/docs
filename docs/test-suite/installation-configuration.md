@@ -189,4 +189,4 @@ export EESSI_OVERRIDE_GPU_CHECK=1
 reframe --system=example:gpu_partition -n 'LAMMPS_lj.*gpu' -t 1_node --run
 ```
 
-We recommend to _not_ set `EESSI_OVERRIDE_GPU_CHECK` in the `env_vars` of the partition, since that would also disable the check inside the jobs. If your jobs inherit the submission environment, add `'unset EESSI_OVERRIDE_GPU_CHECK'` to the `prepare_cmds` of the partition to keep the check active there.
+We recommend _not_ setting `EESSI_OVERRIDE_GPU_CHECK` in the `env_vars` of the partition, since that would also disable the check inside the jobs. If your jobs inherit the submission environment, add `'unset EESSI_OVERRIDE_GPU_CHECK'` to the `prepare_cmds` of the partition to keep the check active there.
