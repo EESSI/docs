@@ -176,7 +176,7 @@ To make sure the test suite can 'see' the GPU modules, set `EESSI_ACCELERATOR_TA
 
 We recommend against setting this variable in your shell before running `reframe`, as it would then apply to all partitions. ReFrame sets the `env_vars` of a partition before loading the EESSI module, both when checking which modules are available and in the job script.
 
-To check that the GPU tests are found, list them with for example:
+To check that the GPU tests are found, list them with, for example:
 
 ```bash
 reframe --system=example:gpu_partition -n 'LAMMPS_lj.*gpu' -t 1_node --list
