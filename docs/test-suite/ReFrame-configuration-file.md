@@ -136,7 +136,7 @@ site_configuration = {
             'partitions': [
                 {
                     'name': 'cpu_partition',
-                    'descr': 'CPU partition'
+                    'descr': 'CPU partition',
                     'scheduler': 'slurm',
                     'prepare_cmds': [
                         # Pass job environment variables like $PATH, etc., into job steps
@@ -153,7 +153,7 @@ site_configuration = {
                 },
                 {
                     'name': 'gpu_partition',
-                    'descr': 'GPU partition'
+                    'descr': 'GPU partition',
                     'scheduler': 'slurm',
                     'prepare_cmds': [
                         # Pass job environment variables like $PATH, etc., into job steps
@@ -204,11 +204,16 @@ The most common configuration items defined at this level are:
   in the submission environment that are passed down to submitted jobs.
 - [`prepare_cmds`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.prepare_cmds):
   Commands to execute at the start of every job on this partition that runs a test, such as passing environment variables into jobs.
+- [`env_vars`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.env_vars):
+  Environment variables to set for this partition, before the EESSI module is loaded. For GPU partitions, you can use this to
+  [enable GPU tests when submitting from a CPU-only node](installation-configuration.md#enabling-gpu-tests-when-submitting-from-a-cpu-only-node).
 - [`environs`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.environs):
   The names of optional additional environments (to be defined later in the configuration file via [`environments`](#environments))
   ReFrame requires each test to run in a specific environment. The EESSI test suite automatically adds the available
-  EESSI modules as environments (e.g. `EESSI-2025.6`) to each partition. We can also add custom environments (e.g. a local
+  EESSI modules as environments (e.g. `EESSI-2025.06`) to each partition. We can also add custom environments (e.g. a local
   environment for testing a locally installed software stack).
+  Do not add an EESSI module to the `modules` of a partition: ReFrame loads those before it sets the `env_vars` of that partition.
+  Variables that change what the EESSI module does, such as `EESSI_ACCELERATOR_TARGET_OVERRIDE`, would then be set too late and have no effect.
 - [`max_jobs`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.max_jobs):
   The maximum amount of jobs ReFrame is allowed to submit in parallel. Some batch systems limit how many jobs users
   are allowed to have in the queue. You can use this to make sure ReFrame doesn't exceed that limit.
@@ -249,23 +254,25 @@ The most common configuration items defined at this level are:
   support requesting multiple partial nodes, which is what the `1cpn_2nodes` (1 core per node, on two nodes) and
   `1cpn_4nodes` scales do. One could exclude these by setting e.g.
   `features: [FEATURES.CPU] + [s for s in SCALES if s not in ['1cpn_2nodes', '1cpn_4nodes']]`. With this
-  configuration setting, ReFrame will run all the scales listed in `eessi.testsuite.constants.SCALES _except_
+  configuration setting, ReFrame will run all the scales listed in `eessi.testsuite.constants.SCALES` _except_
   those two. In a similar way, one could exclude all multinode tests if one just has a single node available.
 - [`devices`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.devices): This field specifies information on devices (for example) present in the partition. Device types are standardized in the EESSI test suite in the [`eessi.testsuite.constants.DEVICE_TYPES`](https://github.com/EESSI/test-suite/blob/main/eessi/testsuite/constants.py) dictionary. This is used by the EESSI test suite to determine how many of these devices it can/should use per node.
   Typically, there is no need to define `devices` for CPU partitions.
   For GPU partitions, you want to define something like:
   ```python
-  'devices': {
-      'type': DEVICE_TYPES.GPU,
-      'num_devices': 4,  # or however many GPUs you have per node
-  }
+  'devices': [
+      {
+          'type': DEVICE_TYPES.GPU,
+          'num_devices': 4,  # or however many GPUs you have per node
+      }
+  ]
   ```
 - [`extras`](https://reframe-hpc.readthedocs.io/en/stable/config_reference.html#config.systems.partitions.extras): This field specifies extra information on the partition, such as the GPU vendor. Valid fields for `extras` are standardized as constants in [`eessi.testsuite.constants`](https://github.com/EESSI/test-suite/blob/main/eessi/testsuite/constants.py) (for example `EXTRAS.GPU_VENDOR`). This is used by the EESSI test suite to decide if a partition can run a test that _specifically_ requires a certain brand of GPU.
   `EXTRAS.MEM_PER_NODE` is a required field for `extras`. It specifies the maximum amount of memory per node that can be requested for any test job on the partition.
   For GPU partitions, you typically want to specify the GPU vendor, for example:
   ```python
   'extras': {
-      EXTRAS.MEM_PER_NODE: 229376  # in MiB
+      EXTRAS.MEM_PER_NODE: 229376,  # in MiB
       EXTRAS.GPU_VENDOR: GPU_VENDORS.NVIDIA
   }
   ```
@@ -329,15 +336,15 @@ in the standard ReFrame prefix (by default the current directory, unless otherwi
 After defining the `site_configuration` dictionary, we run the `set_common_required_config` function to update the
 dictionary with required configuration options, and set `eessi_prepare_cmds` needed for making EESSI available:
 
+```python
 eessi_prepare_cmds = [
-    'module unuse MODULEPATH',
+    'module unuse $MODULEPATH',
     'module use /cvmfs/software.eessi.io/init/modules',
     # If the system doesn’t have an Lmod installation by default, the following commands will use the one from EESSI
     # 'source /cvmfs/software.eessi.io/2026.06/init/lmod/bash',
     # 'module unload EESSI',
 ]
 
-```python
 set_common_required_config(site_configuration, eessi_prepare_cmds=eessi_prepare_cmds)
 ```
 
