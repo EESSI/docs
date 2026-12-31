@@ -34,6 +34,7 @@ The good news is that all of this only requires a handful commands :astonished: 
     # create client configuration file for CernVM-FS (no squid proxy, 10GB local CernVM-FS client cache)
     sudo bash -c "echo 'CVMFS_CLIENT_PROFILE="single"' > /etc/cvmfs/default.local"
     sudo bash -c "echo 'CVMFS_QUOTA_LIMIT=10000' >> /etc/cvmfs/default.local"
+    sudo chmod a+r /etc/cvmfs/default.local"  # Needs to be readable by the cvmfs user
 
     # make sure that EESSI CernVM-FS repository is accessible
     sudo cvmfs_config setup
@@ -59,6 +60,7 @@ The good news is that all of this only requires a handful commands :astonished: 
     # create client configuration file for CernVM-FS (no squid proxy, 10GB local CernVM-FS client cache)
     sudo bash -c "echo 'CVMFS_CLIENT_PROFILE="single"' > /etc/cvmfs/default.local"
     sudo bash -c "echo 'CVMFS_QUOTA_LIMIT=10000' >> /etc/cvmfs/default.local"
+    sudo chmod a+r /etc/cvmfs/default.local"  # Needs to be readable by the cvmfs user
 
     # make sure that EESSI CernVM-FS repository is accessible
     sudo cvmfs_config setup
@@ -75,7 +77,7 @@ The good news is that all of this only requires a handful commands :astonished: 
     ```
 
 !!! Warning
-    When using the default setting `CVMFS_CLIENT_PROFILE="single"`,  `CVMFS_HTTP_PROXY` is set to `auto;DIRECT`. Ìn case you have setup with a private Stratum 1 with no proxy, this can lead to unintended requests to Web Proxy Auto Discovery (WPAD) infrastructure before falling back to direct connections. Removing the `auto` ensures direct connections without unnecessary WPAD requests.
+    When using the default setting `CVMFS_CLIENT_PROFILE="single"`,  `CVMFS_HTTP_PROXY` is set to `auto;DIRECT`. In case you have setup with a private Stratum 1 with no proxy, this can lead to unintended requests to Web Proxy Auto Discovery (WPAD) infrastructure before falling back to direct connections. Removing the `auto` ensures direct connections without unnecessary WPAD requests.
     ```bash
       sudo bash -c "echo 'CVMFS_HTTP_PROXY=direct' >> /etc/cvmfs/default.local"
     ```
@@ -86,7 +88,7 @@ The good news is that all of this only requires a handful commands :astonished: 
       CVMFS_HTTP_PROXY=<local-proxy>;DIRECT
     ```
 
-  and the local proxy becomes unavailable, the client will not directly contact the Stratum 1. Instead, it will failover to CERN/FNAL fallback proxies as its set in CernVM-FS's general configuration:
+  and the local proxy becomes unavailable, the client will not directly contact the Stratum 1. Instead, it will failover to CERN/FNAL fallback proxies as it is set in CernVM-FS's general configuration:
 
       ```bash
       CVMFS_FALLBACK_PROXY="http://cvmfsbproxy.cern.ch:3126;http://cvmfsbproxy.fnal.gov:3126 # Taken from /cvmfs/cvmfs- config.cern.ch/etc/cvmfs/common.conf
@@ -95,7 +97,7 @@ The good news is that all of this only requires a handful commands :astonished: 
 
 ## Installation for larger systems (e.g. clusters) { #native-install-on-clusters }
 
-When using CernVM-FS on a larger number of local clients, e.g. on a HPC cluster or set of workstations,
+When using CernVM-FS on a larger number of local clients, e.g., on an HPC cluster or set of workstations,
 it is very strongly recommended to at least set up some Squid proxies close to your clients.
 These Squid proxies will be used to cache content that was recently accessed by your clients,
 which reduces the load on the Stratum 1 servers and reduces the latency for your clients.
