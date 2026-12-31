@@ -88,7 +88,7 @@ The good news is that all of this only requires a handful commands :astonished: 
       CVMFS_HTTP_PROXY=<local-proxy>;DIRECT
     ```
 
-  and the local proxy becomes unavailable, the client will not directly contact the Stratum 1. Instead, it will failover to CERN/FNAL fallback proxies as its set in CernVM-FS's general configuration:
+  and the local proxy becomes unavailable, the client will not directly contact the Stratum 1. Instead, it will failover to CERN/FNAL fallback proxies as it is set in CernVM-FS's general configuration:
 
       ```bash
       CVMFS_FALLBACK_PROXY="http://cvmfsbproxy.cern.ch:3126;http://cvmfsbproxy.fnal.gov:3126 # Taken from /cvmfs/cvmfs- config.cern.ch/etc/cvmfs/common.conf
@@ -97,7 +97,7 @@ The good news is that all of this only requires a handful commands :astonished: 
 
 ## Installation for larger systems (e.g. clusters) { #native-install-on-clusters }
 
-When using CernVM-FS on a larger number of local clients, e.g. on a HPC cluster or set of workstations,
+When using CernVM-FS on a larger number of local clients, e.g., on an HPC cluster or set of workstations,
 it is very strongly recommended to at least set up some Squid proxies close to your clients.
 These Squid proxies will be used to cache content that was recently accessed by your clients,
 which reduces the load on the Stratum 1 servers and reduces the latency for your clients.
